@@ -55,6 +55,24 @@ await pool.query(`
   ALTER TABLE receptors ADD COLUMN IF NOT EXISTS photo_url TEXT;
   ALTER TABLE receptors ADD COLUMN IF NOT EXISTS photo_urls TEXT[] NOT NULL DEFAULT '{}';
   UPDATE receptors SET photo_urls = ARRAY[photo_url] WHERE photo_url IS NOT NULL AND cardinality(photo_urls) = 0;
+  CREATE TABLE IF NOT EXISTS receptor_reviews (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    receptor_id UUID NOT NULL REFERENCES receptors(id) ON DELETE CASCADE,
+    user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    rating SMALLINT NOT NULL CHECK (rating BETWEEN 1 AND 5),
+    comment TEXT NOT NULL CHECK (length(btrim(comment)) BETWEEN 1 AND 2000),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  );
+  CREATE INDEX IF NOT EXISTS receptor_reviews_recent_idx ON receptor_reviews(created_at DESC, id DESC);
+  CREATE INDEX IF NOT EXISTS receptor_reviews_place_idx ON receptor_reviews(receptor_id, created_at DESC);
+  CREATE TABLE IF NOT EXISTS review_photos (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    review_id UUID NOT NULL REFERENCES receptor_reviews(id) ON DELETE CASCADE,
+    position SMALLINT NOT NULL,
+    mime_type TEXT NOT NULL,
+    image_data BYTEA NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS review_photos_review_idx ON review_photos(review_id);
   CREATE TABLE IF NOT EXISTS app_migrations (
     name TEXT PRIMARY KEY,
     applied_at TIMESTAMPTZ NOT NULL DEFAULT NOW()

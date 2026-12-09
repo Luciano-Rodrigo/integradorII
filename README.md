@@ -7,6 +7,8 @@ Plataforma para localizar pontos de descarte de eletrônicos, baterias e outros 
 - Mostra no mapa apenas receptores cadastrados pela administração e usa a localização autorizada pelo navegador.
 - Cria contas comuns por e-mail e senha; o cadastro público não pode criar administradores.
 - Permite que uma pessoa autenticada solicite o cadastro de uma organização receptora.
+- Permite avaliar receptores com nota de 1 a 5, comentário e até 3 fotos (JPG, PNG ou WebP, até 2 MB cada). Somente contas autenticadas podem publicar; a leitura é pública.
+- Exibe as três avaliações mais recentes na página inicial e a média das notas no perfil de cada receptor. As fotos dos comentários ficam persistidas no PostgreSQL.
 - Restringe a página `/configuracoes` a administradores, que podem criar e listar acessos, criar administradores, cadastrar receptores e aprovar ou recusar solicitações.
 
 ## Configuração na Railway
