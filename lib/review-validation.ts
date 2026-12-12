@@ -4,6 +4,11 @@ export function validateReview(data: unknown) {
   if (typeof receptorId !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(receptorId)) throw new Error("Receptor inválido.");
   if (typeof rating !== "number" || !Number.isInteger(rating) || rating < 1 || rating > 5) throw new Error("Escolha uma nota de 1 a 5.");
   if (typeof comment !== "string" || !comment.trim() || comment.trim().length > 2000) throw new Error("Escreva um comentário de até 2.000 caracteres.");
+  const images = validateReviewPhotos(photos);
+  return { receptorId, rating, comment: comment.trim(), images };
+}
+
+export function validateReviewPhotos(photos: unknown) {
   if (!Array.isArray(photos) || photos.length > 3) throw new Error("Adicione no máximo 3 fotos.");
   const images = photos.map((photo: unknown) => {
     if (typeof photo !== "string" || photo.length > 2_800_000) throw new Error("Cada foto deve ter até 2 MB.");
@@ -14,5 +19,5 @@ export function validateReview(data: unknown) {
     if (!valid || bytes.length > 2 * 1024 * 1024) throw new Error("Arquivo de imagem inválido ou maior que 2 MB.");
     return { bytes, mimeType: `image/${match[1]}` };
   });
-  return { receptorId, rating, comment: comment.trim(), images };
+  return images;
 }

@@ -9,6 +9,7 @@ Plataforma para localizar pontos de descarte de eletrônicos, baterias e outros 
 - Permite que uma pessoa autenticada solicite o cadastro de uma organização receptora.
 - Permite avaliar receptores com nota de 1 a 5, comentário e até 3 fotos (JPG, PNG ou WebP, até 2 MB cada). Somente contas autenticadas podem publicar; a leitura é pública.
 - Exibe as três avaliações mais recentes na página inicial e a média das notas no perfil de cada receptor. As fotos dos comentários ficam persistidas no PostgreSQL.
+- Em **Configurações → Comentários dos receptores**, somente administradores podem alterar a data/hora e trocar, adicionar ou excluir fotos. As datas usam o horário local do dispositivo e atualizam a ordem pública dos comentários.
 - Restringe a página `/configuracoes` a administradores, que podem criar e listar acessos, criar administradores, cadastrar receptores e aprovar ou recusar solicitações.
 
 ## Configuração na Railway
